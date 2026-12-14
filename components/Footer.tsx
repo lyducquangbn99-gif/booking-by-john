@@ -1,5 +1,6 @@
 import { canadaCopy } from "@/lib/canada-copy";
 import Image from "next/image";
+import { BRAND_SLOGAN, getBrandCopy } from '@/lib/brand-copy';
 import { Link } from "@/i18n/navigation";
 import { getLocale } from "next-intl/server";
 import TrackedContactLink from "@/components/TrackedContactLink";
@@ -35,6 +36,9 @@ export default async function Footer() {
             </div>
           </div>
           <p className="mt-4 leading-7 text-slate-200">{copy.tagline}</p>
+          <p lang="en" className="mt-4 font-bold text-white">{BRAND_SLOGAN}</p>
+          <p className="mt-3 text-sm leading-6 text-slate-200">{getBrandCopy(locale).support}</p>
+          <Link href="/about#brand-story" className="mt-3 inline-flex min-h-12 items-center underline underline-offset-4">{getBrandCopy(locale).readStory}</Link>
         </div>
         <div>
           <h3 className="font-black">{copy.services}</h3>

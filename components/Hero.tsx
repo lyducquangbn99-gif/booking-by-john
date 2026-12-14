@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { getBrandCopy, BRAND_SLOGAN } from '@/lib/brand-copy';
+import TrackedContactLink from '@/components/TrackedContactLink';
 import { getLocale } from "next-intl/server";
 
 const routes = [
@@ -68,20 +70,23 @@ const COPY: Record<string, {
 export default async function Hero() {
   const locale = await getLocale();
   const copy = COPY[locale] || COPY.en;
+  const brand = getBrandCopy(locale);
   return (
     <section id="home" className="relative overflow-hidden bg-[#0B1F3A]">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,119,182,0.55),transparent_34%),linear-gradient(135deg,#0B1F3A_0%,#0B1F3A_52%,#0077B6_100%)]" />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-28">
         <div className="max-w-3xl">
           <p className="mb-5 inline-flex rounded-md border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white">
-            {copy.eyebrow}
+            BYJ Logistics · Booking by John
           </p>
-          <h1 className="text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
-            {copy.title}
+          <h1 lang="en" className="text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
+            {BRAND_SLOGAN}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">
-            {copy.body}
+            {brand.support}
           </p>
+          <p className="mt-4 text-lg font-semibold text-white">{brand.value}</p>
+          <p className="mt-4 max-w-2xl leading-7 text-slate-200">{copy.body}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href="#request"
@@ -90,14 +95,16 @@ export default async function Hero() {
             >
               {copy.quote}
             </a>
-            <a
-              href="#contact"
+            <TrackedContactLink
+              href="https://wa.me/84352193969"
+              channel="whatsapp" placement="brand-hero"
               className="rounded-md border border-white/30 bg-white/10 px-6 py-4 text-center text-sm font-black text-white transition hover:bg-white hover:text-[#0B1F3A]"
             >
-              {copy.contact}
-            </a>
+              {brand.talk} · WhatsApp
+            </TrackedContactLink>
           </div>
-          <div className="mt-10 grid gap-3 sm:grid-cols-3">
+          <a href="#your-shipment" className="mt-7 inline-flex min-h-12 items-center text-sm font-bold text-white underline underline-offset-4">{brand.choose} ↓</a>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {copy.trust.map((point) => (
               <div key={point} className="rounded-lg border border-white/15 bg-white/10 p-4 text-white">
                 <div className="text-sm font-black">{point}</div>
@@ -121,14 +128,11 @@ export default async function Hero() {
               <p className="text-sm font-semibold uppercase tracking-wide text-slate-200">{copy.priority}</p>
             </div>
           </div>
-          <div className="space-y-4 p-5">
+          <div className="grid gap-3 p-5 sm:grid-cols-2">
             {routes.map((route) => (
-              <div key={route.destination} className="rounded-lg bg-white p-5 text-[#111827]">
+              <div key={route.destination} className="rounded-lg bg-white p-3 text-[#111827]">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-lg font-black text-[#0B1F3A]">Vietnam → {copy.destinations[route.destination]}</h2>
-                  <span className="rounded-md bg-accent-orange px-3 py-1 text-xs font-black text-white">
-                    {copy.hot}
-                  </span>
+                  <p className="text-sm font-black text-[#0B1F3A]">Vietnam → {copy.destinations[route.destination]}</p>
                 </div>
                 <p className="mt-3 text-sm text-text-secondary">{copy.discharge}: {route.port}</p>
               </div>
