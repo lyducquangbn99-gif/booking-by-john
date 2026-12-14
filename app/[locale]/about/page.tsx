@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { BrandStory, WhyBYJ, ShipmentJourney } from '@/components/BrandSections';
+import { getBrandCopy, BRAND_SLOGAN } from '@/lib/brand-copy';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -35,7 +37,7 @@ const COPY: Record<string, Copy> = {
     intro: "A personal point of contact for shippers who want clear questions, practical options and a straightforward path from cargo details to booking.",
     identityTitle: "The person and the operation",
     identityBody: "Booking by John Ly is the customer-facing service led by John Ly and supported operationally by Ocean Trans Vietnam. Customers work directly with John while shipment options are coordinated around the actual route, cargo and timing.",
-    promiseTitle: "Wherever you go, I will be there.",
+    promiseTitle: BRAND_SLOGAN,
     promiseBody: "The slogan reflects the role John aims to play: stay reachable, keep the next action clear and help customers coordinate each agreed shipment milestone.",
     principles: [
       { title: "One clear contact", body: "Share the shipment once and keep communication with a named person." },
@@ -58,7 +60,7 @@ const COPY: Record<string, Copy> = {
     intro: "Một đầu mối cá nhân dành cho khách hàng cần câu hỏi rõ ràng, phương án thực tế và quy trình thuận tiện từ thông tin lô hàng đến booking.",
     identityTitle: "Con người và đơn vị vận hành",
     identityBody: "Booking by John Ly là thương hiệu dịch vụ trực tiếp do John Ly phụ trách, với sự hỗ trợ vận hành từ Ocean Trans Vietnam. Khách hàng làm việc trực tiếp với John, còn phương án được xây dựng theo đúng tuyến, hàng hóa và thời gian thực tế.",
-    promiseTitle: "Wherever you go, I will be there.",
+    promiseTitle: BRAND_SLOGAN,
     promiseBody: "Slogan thể hiện vai trò John hướng tới: luôn giữ liên lạc, làm rõ bước tiếp theo và hỗ trợ khách hàng điều phối từng mốc đã thống nhất của lô hàng.",
     principles: [
       { title: "Một đầu mối rõ ràng", body: "Chỉ cần gửi thông tin lô hàng một lần và trao đổi với một người phụ trách cụ thể." },
@@ -81,7 +83,7 @@ const COPY: Record<string, Copy> = {
     intro: "Un unico contatto per chi cerca domande chiare, opzioni pratiche e un percorso semplice dai dati della merce al booking.",
     identityTitle: "La persona e l'operatività",
     identityBody: "Booking by John Ly è il servizio rivolto ai clienti guidato da John Ly e supportato operativamente da Ocean Trans Vietnam. Il cliente parla direttamente con John e le opzioni vengono coordinate sulla rotta, la merce e i tempi reali.",
-    promiseTitle: "Wherever you go, I will be there.",
+    promiseTitle: BRAND_SLOGAN,
     promiseBody: "Lo slogan esprime il ruolo di John: restare raggiungibile, chiarire il prossimo passo e aiutare a coordinare le tappe concordate.",
     principles: [
       { title: "Un contatto chiaro", body: "Condividi la spedizione una volta e comunica con una persona identificata." },
@@ -104,7 +106,7 @@ const COPY: Record<string, Copy> = {
     intro: "Un único contacto para clientes que buscan preguntas claras, opciones prácticas y un camino sencillo desde los datos de carga hasta la reserva.",
     identityTitle: "La persona y la operación",
     identityBody: "Booking by John Ly es el servicio de atención al cliente dirigido por John Ly y respaldado operativamente por Ocean Trans Vietnam. El cliente trabaja directamente con John y las opciones se coordinan según la ruta, la carga y el plazo reales.",
-    promiseTitle: "Wherever you go, I will be there.",
+    promiseTitle: BRAND_SLOGAN,
     promiseBody: "El eslogan refleja el papel de John: estar disponible, aclarar el siguiente paso y ayudar a coordinar cada hito acordado.",
     principles: [
       { title: "Un contacto claro", body: "Comparte el envío una vez y mantén la comunicación con una persona identificada." },
@@ -127,7 +129,7 @@ const COPY: Record<string, Copy> = {
     intro: "Satu kontak untuk pelanggan yang membutuhkan pertanyaan jelas, opsi praktis, dan proses sederhana dari detail kargo hingga booking.",
     identityTitle: "Kontak dan operasional",
     identityBody: "Booking by John Ly adalah layanan pelanggan yang dipimpin John Ly dan didukung secara operasional oleh Ocean Trans Vietnam. Pelanggan berkomunikasi langsung dengan John, sementara opsi dikoordinasikan berdasarkan rute, kargo, dan waktu aktual.",
-    promiseTitle: "Wherever you go, I will be there.",
+    promiseTitle: BRAND_SLOGAN,
     promiseBody: "Slogan ini mencerminkan peran John: tetap mudah dihubungi, memperjelas langkah berikutnya, dan membantu mengoordinasikan setiap tahapan yang disepakati.",
     principles: [
       { title: "Satu kontak jelas", body: "Bagikan detail pengiriman sekali dan berkomunikasi dengan satu orang yang bertanggung jawab." },
@@ -154,9 +156,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const copy = COPY[locale] || COPY.en;
   const path = `/${locale}/about`;
+  const brand = getBrandCopy(locale);
   return {
     title: copy.seoTitle,
-    description: copy.seoDescription,
+    description: brand.description,
     alternates: {
       canonical: path,
       languages: {
@@ -164,7 +167,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         "x-default": "/en/about",
       },
     },
-    openGraph: { title: copy.seoTitle, description: copy.seoDescription, url: path, type: "profile" },
+    openGraph: { title: copy.seoTitle, description: brand.description, url: path, type: "profile" },
+    twitter: { card: 'summary_large_image', title: copy.seoTitle, description: brand.description, images: ['/logistics-hero.png'] },
   };
 }
 
@@ -181,7 +185,7 @@ export default async function AboutPage({ params }: Props) {
         name: "John Ly",
         url: pageUrl,
         jobTitle: "International freight contact",
-        worksFor: { "@id": `${BASE_URL}/#organization` },
+        worksFor: { "@type": "Organization", name: "Ocean Trans Vietnam" },
       },
       {
         "@type": "AboutPage",
@@ -201,7 +205,8 @@ export default async function AboutPage({ params }: Props) {
       <section className="bg-[#0B1F3A] px-5 py-16 text-white lg:px-8 lg:py-24">
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-black uppercase tracking-widest text-orange-300">{copy.eyebrow}</p>
-          <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-6xl">{copy.title}</h1>
+          <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-6xl">BYJ Logistics · John Ly</h1>
+          <p lang="en" className="mt-4 text-2xl font-bold">{BRAND_SLOGAN}</p>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">{copy.intro}</p>
           <Link href="/#request" className="mt-9 inline-flex rounded-md bg-accent-orange px-6 py-3 font-black text-white">
             {copy.cta}
@@ -215,7 +220,7 @@ export default async function AboutPage({ params }: Props) {
           <p className="mt-5 leading-8 text-text-secondary">{copy.identityBody}</p>
         </article>
         <article className="rounded-xl bg-orange-50 p-7">
-          <h2 className="text-3xl font-black text-[#0B1F3A]">{copy.promiseTitle}</h2>
+          <h2 lang="en" className="text-3xl font-black text-[#0B1F3A]">{BRAND_SLOGAN}</h2>
           <p className="mt-5 leading-8 text-text-secondary">{copy.promiseBody}</p>
         </article>
       </section>
@@ -253,6 +258,9 @@ export default async function AboutPage({ params }: Props) {
           {copy.cta}
         </Link>
       </section>
+      <BrandStory full />
+      <WhyBYJ />
+      <ShipmentJourney />
       <Footer />
     </main>
   );
