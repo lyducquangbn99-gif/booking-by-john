@@ -1,3 +1,4 @@
+import PartnerLink from './PartnerLink';
 import { getLocale } from 'next-intl/server';
 import { getBrandCopy, BRAND_SLOGAN } from '@/lib/brand-copy';
 import { Link } from '@/i18n/navigation';
@@ -10,9 +11,9 @@ export async function CustomerPaths() {
  const c = getBrandCopy(await getLocale());
  return <section id="your-shipment" className={wrap + ' scroll-mt-24'} aria-labelledby="customer-paths-title">
   <h2 id="customer-paths-title" className="max-w-3xl text-3xl font-bold sm:text-4xl">{c.choose}</h2>
-  <div className="mt-8 grid gap-5 md:grid-cols-3">{c.audiences.map((a,i)=><a key={a.title} href="#request" data-quote-cta={['first-export','regular-export','overseas-agent'][i]} className="group flex flex-col rounded-2xl border border-border-subtle bg-bg-card p-6 transition hover:border-ocean-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean-blue">
-   <span className="text-sm font-bold text-ocean-blue" aria-hidden="true">0{i+1}</span><h3 className="mt-4 text-xl font-bold">{a.title}</h3><p className="mt-3 flex-1 leading-7 text-text-secondary">{a.body}</p><span className="mt-6 font-bold text-ocean-blue">{c.quote} <span aria-hidden="true">→</span></span>
-  </a>)}</div>
+  <div className="mt-8 grid gap-5 md:grid-cols-3">{c.audiences.map((a,i)=>{const Entry = i === 2 ? PartnerLink : 'a'; return <Entry key={a.title} href="#request" data-quote-cta={['first-export','regular-export','overseas-agent'][i]} className="group flex flex-col rounded-2xl border border-border-subtle bg-bg-card p-6 transition hover:border-ocean-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean-blue">
+   <span className="text-sm font-bold text-ocean-blue" aria-hidden="true">0{i+1}</span><h3 className="mt-4 text-xl font-bold">{a.title}</h3><p className="mt-3 flex-1 leading-7 text-text-secondary">{a.body}</p><span className="mt-6 font-bold text-ocean-blue">{i === 2 ? c.talk : c.quote} <span aria-hidden="true">→</span></span>
+  </Entry>})}</div>
  </section>;
 }
 export async function WhyBYJ() {

@@ -12,10 +12,10 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const LOCALE_META: Record<string, { flag: string; label: string }> = {
   en: { flag: "US", label: "English" },
-  es: { flag: "ES", label: "Espanol" },
-  vi: { flag: "VN", label: "Tieng Viet" },
+  es: { flag: "ES", label: "Español" },
+  vi: { flag: "VN", label: "Tiếng Việt" },
   it: { flag: "IT", label: "Italiano" },
-  id: { flag: "ID", label: "Indonesia" },
+  id: { flag: "ID", label: "Bahasa Indonesia" },
 };
 
 const links = [

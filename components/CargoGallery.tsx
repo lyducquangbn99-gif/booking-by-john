@@ -1,3 +1,4 @@
+import { getBrandCopy } from '@/lib/brand-copy';
 import { getLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { galleryCopy, galleryImages } from '@/lib/cargo-gallery';
@@ -20,7 +21,7 @@ export default async function CargoGallery() {
         </figure>)}
       </div>
       <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-border-subtle p-6 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-bold">{c.ctaTitle}</p><p className="mt-2 max-w-xl text-sm text-text-secondary">{c.ctaBody}</p></div><Link href="/#request" className="shrink-0 rounded-lg bg-accent-orange px-6 py-3 text-center font-bold text-white focus-visible:outline-4 focus-visible:outline-ocean-blue">{c.cta} →</Link></div>
-      <p className="mt-6 text-sm text-text-secondary">BYJ Logistics — BookingbyJohn, your direct logistics contact in Vietnam. Operations supported by Ocean Trans Vietnam.</p>
+      <p className="mt-6 text-sm text-text-secondary">BYJ Logistics · {getBrandCopy(locale).support}</p>
     </div>
   </section>;
 }
