@@ -7,6 +7,12 @@ const BASE_URL = "https://www.bookingbyjohnly.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = routing.locales.flatMap((locale) => [
+    ...['toolbox', 'toolbox/cbm', 'toolbox/game', 'toolbox/container', 'toolbox/chargeable-weight'].map(path => ({
+      url: `${BASE_URL}/${locale}/${path}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: { languages: { ...Object.fromEntries(routing.locales.map(language => [language, `${BASE_URL}/${language}/${path}`])), 'x-default': `${BASE_URL}/en/${path}` } },
+    })),
     {
       url: `${BASE_URL}/${locale}`,
       changeFrequency: "weekly",

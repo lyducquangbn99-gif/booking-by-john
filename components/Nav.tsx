@@ -9,6 +9,7 @@ import { routing } from "@/i18n/routing";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { trackBookingEvent } from "@/lib/analytics";
 import ThemeToggle from "@/components/ThemeToggle";
+import { toolboxCopy, type ToolboxLocale } from "@/lib/toolbox-copy";
 
 const LOCALE_META: Record<string, { flag: string; label: string }> = {
   en: { flag: "US", label: "English" },
@@ -110,7 +111,7 @@ export default function Nav() {
 
   return (
     <header className="site-header sticky top-0 z-50 border-b border-border-subtle bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 xl:px-8">
         <Link href="/#home" className="flex items-center gap-3" aria-label="Booking by John Ly home">
           <span className="logo-plate flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[#B9E6F7]">
             <Image
@@ -127,15 +128,16 @@ export default function Nav() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-semibold text-text-secondary lg:flex">
+        <nav className="hidden items-center gap-4 text-sm font-semibold text-text-secondary xl:flex">
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="transition hover:text-ocean-blue">
               {copy[link.key as keyof typeof copy]}
             </Link>
           ))}
+          <Link href="/toolbox" className="transition hover:text-ocean-blue">{toolboxCopy[locale as ToolboxLocale]?.nav || 'Toolbox'}</Link>
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <Link
             href="/#request"
             data-quote-cta="nav-desktop"
@@ -149,7 +151,7 @@ export default function Nav() {
 
         <button
           type="button"
-          className="rounded-md border border-border-subtle p-2 text-[#0B1F3A] lg:hidden"
+          className="rounded-md border border-border-subtle p-2 text-[#0B1F3A] xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
@@ -160,7 +162,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-border-subtle bg-white px-5 py-4 lg:hidden">
+        <div id="mobile-menu" className="border-t border-border-subtle bg-white px-5 py-4 xl:hidden">
           <nav className="grid gap-2 text-sm font-semibold text-text-secondary">
             {links.map((link) => (
               <Link
@@ -172,6 +174,7 @@ export default function Nav() {
                 {copy[link.key as keyof typeof copy]}
               </Link>
             ))}
+            <Link href="/toolbox" onClick={() => setOpen(false)} className="rounded-md px-2 py-2 hover:bg-bg-primary hover:text-ocean-blue">{toolboxCopy[locale as ToolboxLocale]?.nav || 'Toolbox'}</Link>
             <Link
               href="/#request"
               data-quote-cta="nav-mobile"
